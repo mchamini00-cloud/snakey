@@ -1,4 +1,4 @@
-// SNAKEY MULTIPLAYER SERVER
+// SNAKEY MULTIPLAYER SERVER - OPTIMIZED FOR FREE HOSTING
 // Run with: node server.js
 
 const express = require('express');
@@ -13,7 +13,7 @@ const io = require('socket.io')(http, {
 
 const PORT = process.env.PORT || 3000;
 const WORLD = 5000;
-const TICK_RATE = 30; // 30 updates per second
+const TICK_RATE = 12; // Reduced from 30 to 12 for free hosting
 
 // Game state
 let players = {};
@@ -31,9 +31,9 @@ function initWorld(){
         {x:2000, y:2000, w:3000, h:3000, color:"rgba(150,30,30,0.3)", name:"Volcano"}
     ];
     
-    // Create obstacles
+    // Create obstacles (reduced)
     obstacles = [];
-    for(let i=0; i<50; i++){
+    for(let i=0; i<35; i++){ // Reduced from 50
         obstacles.push({
             x: Math.random()*WORLD,
             y: Math.random()*WORLD,
@@ -49,8 +49,8 @@ function initWorld(){
     obstacles.push({x:-50, y:-50, w:WORLD+100, h:50, color:"#222"});
     obstacles.push({x:-50, y:WORLD, w:WORLD+100, h:50, color:"#222"});
     
-    // Spawn initial food
-    spawnFood(400);
+    // Spawn initial food (reduced)
+    spawnFood(180); // Reduced from 400
 }
 
 function spawnFood(n, x=null, y=null){
@@ -178,7 +178,7 @@ function gameLoop(){
         
         // Handle stamina and boost
         if(player.boosting && player.stamina > 0){
-            player.speed = 4;
+            player.speed = 3.5; // Slightly reduced boost speed
             player.stamina -= 0.5;
         } else {
             player.speed = player.baseSpeed;
@@ -248,9 +248,9 @@ function gameLoop(){
         });
     });
     
-    // Maintain food count
-    if(food.length < 300){
-        spawnFood(50);
+    // Maintain food count (reduced)
+    if(food.length < 150){ // Reduced from 300
+        spawnFood(20); // Reduced from 50
     }
     
     // Create leaderboard
@@ -278,9 +278,10 @@ app.use(express.static('public'));
 
 app.get('/', (req, res) => {
     res.send(`
-        <h1>SNAKEY Multiplayer Server</h1>
-        <p>Server is running!</p>
+        <h1>SNAKEY Multiplayer Server (OPTIMIZED)</h1>
+        <p>Server is running! ✅</p>
         <p>Connected players: ${Object.keys(players).length}</p>
+        <p>Tick rate: ${TICK_RATE}/sec (optimized for free hosting)</p>
         <p>To play, open SNAKEY_MULTIPLAYER.html and connect to this server.</p>
     `);
 });
@@ -290,6 +291,7 @@ initWorld();
 setInterval(gameLoop, 1000 / TICK_RATE);
 
 http.listen(PORT, () => {
-    console.log(`🐍 SNAKEY Server running on port ${PORT}`);
+    console.log(`🐍 SNAKEY Server (OPTIMIZED) running on port ${PORT}`);
+    console.log(`Tick rate: ${TICK_RATE}/sec`);
     console.log(`Local: http://localhost:${PORT}`);
 });
